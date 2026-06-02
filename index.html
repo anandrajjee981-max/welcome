@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back, Divya!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- GSAP Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* Ultra-Premium Dark Glass */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .active-dot {
+            box-shadow: 0 0 10px #ffffff;
+        }
+
+        /* Smooth page transition utility */
+        .page-section {
+            display: none;
+            opacity: 0;
+        }
+        .page-section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-[#08080a] text-zinc-200 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-white selection:text-black">
+
+    <!-- Subtle Ambient Glow behind glass -->
+    <div class="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-zinc-800/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Fixed Floating Dots Navigation (Right Side) -->
+    <nav class="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4">
+        <button onclick="switchPage(1)" id="dot-1" class="w-2.5 h-2.5 rounded-full bg-white active-dot transition-all duration-300" title="Home"></button>
+        <button onclick="switchPage(2)" id="dot-2" class="w-2.5 h-2.5 rounded-full bg-zinc-600 transition-all duration-300" title="School Days"></button>
+        <button onclick="switchPage(3)" id="dot-3" class="w-2.5 h-2.5 rounded-full bg-zinc-600 transition-all duration-300" title="The Plan"></button>
+    </nav>
+
+    <!-- Main Dynamic Wrapper -->
+    <main class="relative min-h-screen w-full flex items-center justify-center p-4 z-10">
+
+        <!-- ================= PAGE 1: THE WELCOME ================= -->
+        <section id="page-1" class="page-section active max-w-lg w-full flex-col gap-6">
+            <div class="glass-panel rounded-3xl p-8 text-center relative overflow-hidden card-1">
+                <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-zinc-500 to-transparent"></div>
+                
+                <span class="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] tracking-widest uppercase text-zinc-400 mb-6 anim-p1">
+                    Homecoming // 2026
+                </span>
+                
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white anim-p1">
+                    Welcome Back, <br>
+                    <span class="text-zinc-400 font-light">Divya!</span>
+                </h1>
+                
+                <p class="text-sm text-zinc-400 leading-relaxed mb-8 px-2 anim-p1">
+                    Finally yaar, tu Ranchi waapas aa gayi! Itne time baad Ranchi ka weather bhi tera swagat karne ke liye ekdum mast ho rakha hai. Poori city so rhi thi tere bina, ab chal waapas se wahi purana chill scene shuru karte hain.
+                </p>
+                
+                <div class="anim-p1">
+                    <button onclick="switchPage(2)" class="px-6 py-3 rounded-xl bg-white text-black text-xs font-bold uppercase tracking-wider hover:bg-zinc-200 active:scale-95 transition-all cursor-pointer">
+                        Purani Yaadein Taaza Karein? →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 2: GLOBAL CONVENT DAYS ================= -->
+        <section id="page-2" class="page-section max-w-xl w-full flex-col gap-6">
+            <div class="glass-panel rounded-3xl p-8 card-2 w-full">
+                <span class="text-[10px] tracking-widest uppercase text-zinc-500 block mb-2 font-mono">// UNIT_02 // MEMORIES</span>
+                <h2 class="text-2xl font-bold text-white mb-6 tracking-tight">Global Convent School Ki Masti 🎒</h2>
+                
+                <p class="text-xs md:text-sm text-zinc-400 leading-relaxed mb-6">
+                    Yaar yaad hai school ke wo din?  lunch break hone se pehle hi tiffin saaf ho jata tha!
+                </p>
+
+                <!-- Bullet Memory Grid -->
+                <div class="space-y-3">
+                    <div class="p-4 rounded-xl bg-white/[0.01] border border-white/5 hover:border-white/10 transition-colors">
+                        <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wide">Last Bench Waali Gossip</h4>
+                        <p class="text-xs text-zinc-500 mt-1">Teachers ki mimicry karna aur poore period chupke se baatein marna.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/[0.01] border border-white/5 hover:border-white/10 transition-colors">
+                        <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wide">Lunch period</h4>
+                        <p class="text-xs text-zinc-500 mt-1">jismein sare log masti krte the</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/[0.01] border border-white/5 hover:border-white/10 transition-colors">
+                        <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-wide">Exam Se Pehle Ka Panic</h4>
+                        <p class="text-xs text-zinc-500 mt-1">"Bhai kuch nahi padha" bol kar top marne waali baatein yaad hain na?</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                    <button onclick="switchPage(1)" class="text-xs text-zinc-500 hover:text-white transition-colors cursor-pointer">← Back</button>
+                    <button onclick="switchPage(3)" class="px-5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/5 transition-all cursor-pointer">
+                        Ab Ka Plan?
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 3: THE SQUAD SCENE ================= -->
+        <section id="page-3" class="page-section max-w-lg w-full flex-col gap-6">
+            <div class="glass-panel rounded-3xl p-8 card-3 w-full">
+                <h2 class="text-2xl font-bold text-white mb-2 tracking-tight">The "Welcome Back" Agenda</h2>
+                <p class="text-xs text-zinc-500 mb-6">Koi bahana nahi chalega, yeh sab lock hai.</p>
+                
+                <div class="space-y-3 font-sans">
+                    <div class="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+                        <span class="text-xs text-zinc-400 font-medium">1. GANG KO ASSEMBLY KARNA</span>
+                        <span class="text-[10px] font-mono text-zinc-500">[READY]</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+                        <span class="text-xs text-zinc-400 font-medium">2. SHERE-PUNJAB YA CHAI KI TAPRI</span>
+                        <span class="text-[10px] font-mono text-zinc-400 animate-pulse">[WAITING]</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+                        <span class="text-xs text-zinc-400 font-medium">3. SCHOOL KI PURANI PHOTO FLIP</span>
+                        <span class="text-[10px] font-mono text-zinc-600">[LOCKED]</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-white/5 text-center">
+                    <p class="text-xs text-zinc-400 mb-4">Ab jaldi se bata kab milna hai! 🥂</p>
+                    <button onclick="switchPage(1)" class="text-xs text-zinc-500 hover:text-white transition-colors cursor-pointer">← Start Over</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JSAP Navigation Architecture -->
+    <script>
+        let currentPage = 1;
+
+        // Intro load bug fix: Ensure opacity is ready before timeline kicks in
+        window.addEventListener("DOMContentLoaded", () => {
+            const firstPage = document.getElementById("page-1");
+            
+            // Explicitly show page 1 layout container
+            gsap.set(firstPage, { opacity: 1, display: "flex" });
+            
+            // Build the staggered entry timeline cleanly
+            gsap.timeline({ defaults: { ease: "power4.out" } })
+                .from(".card-1", { duration: 1.2, y: 50, opacity: 0 })
+                .from(".anim-p1", { duration: 0.8, y: 20, opacity: 0, stagger: 0.12 }, "-=0.7");
+        });
+
+        function switchPage(pageNumber) {
+            if (pageNumber === currentPage) return;
+
+            const currentPageEl = document.getElementById(`page-${currentPage}`);
+            const nextPageEl = document.getElementById(`page-${pageNumber}`);
+            
+            // Step 1: Outro animation for current page
+            gsap.to(currentPageEl, {
+                opacity: 0,
+                y: -20,
+                duration: 0.35,
+                ease: "power3.in",
+                onComplete: () => {
+                    currentPageEl.classList.remove("active");
+                    currentPageEl.style.display = "none";
+                    
+                    nextPageEl.classList.add("active");
+                    nextPageEl.style.display = "flex";
+                    gsap.set(nextPageEl, { y: 30, opacity: 0 });
+
+                    // Step 2: Intro animation for next page
+                    gsap.to(nextPageEl, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.55,
+                        ease: "power3.out"
+                    });
+                }
+            });
+
+            // Update Floating Dots Navigation UI
+            document.getElementById(`dot-${currentPage}`).classList.remove("bg-white", "active-dot");
+            document.getElementById(`dot-${currentPage}`).classList.add("bg-zinc-600");
+            
+            document.getElementById(`dot-${pageNumber}`).classList.remove("bg-zinc-600");
+            document.getElementById(`dot-${pageNumber}`).classList.add("bg-white", "active-dot");
+
+            currentPage = pageNumber;
+        }
+    </script>
+</body>
+</html>

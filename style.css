@@ -1,0 +1,91 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+
+}
+body{
+  overflow-x: hidden;
+}
+
+.page1{
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+}
+.page2 {
+  height: 100%;
+  width: 100%;
+  background-color: lightseagreen;
+padding: 5vw ;
+  line-height: 1;
+ 
+  
+ 
+}
+.page1 svg{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.page2 h1 {
+    font-size: 40vw;
+  
+}
+.page3{
+    width: 100%;
+    min-height: 100vh;
+    background-color: black;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+svg path{
+    width: 400px;
+}
+#image{
+  position: relative;
+  width: 40%;
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+
+}
+.overlay{
+  position:absolute;
+  width: 100%;
+  height: 100%;
+  background-color:transparent;
+  z-index: 3;
+}
+.page3 img {
+
+
+  width: 100%;
+  aspect-ratio: 1/1;
+}
+.circle{
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: antiquewhite;
+  left: 0;
+  top: 0;
+border-radius: 50%;
+z-index: 8;
+display: flex;             /* Text ko center karne ke liye */
+  align-items: center;       /* Vertically center */
+  justify-content: center;   /* Horizontally center */
+  
+  text-align: center;        /* Multi-line text ke liye safety */
+  font-size: 4px;            /* Chhota base size kyunki scale: 4 isse bada kar dega */
+  white-space: nowrap;       /* Text ko ek line mein rakhne ke liye */
+  overflow: hidden;          /* Jo bahar jaye wo chhup jaye */
+  
+  padding: 5px;
+}
